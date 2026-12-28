@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'unsafe-inline' blob:; style-src 'unsafe-inline'; img-src data: blob:; worker-src blob:; connect-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <title>PDFtoMD · Document converter</title>
+    <style>
+      /* STYLE */
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <b
+          ><svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M5 2H14L20 8V22H5ZM14 3V9H20M9 13H16M9 17H14"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              fill="none"
+            /></svg
+          >PDFtoMD</b
+        ><small>Document converter</small>
+      </header>
+      <h1>From page to prose.</h1>
+      <div class="grid">
+        <section>
+          <div class="well">
+            <b>Drop a PDF here</b>
+            <p class="hint">Selectable text · Up to 25 MB and 300 pages</p>
+            <button id="choose">Choose PDF</button
+            ><input hidden id="file" type="file" accept="application/pdf" />
+          </div>
+          <div class="row">
+            <h2 id="name">Sample document</h2>
+            <small id="pages"></small>
+          </div>
+          <div class="row">
+            <label
+              >First page<input
+                type="number"
+                id="from"
+                min="1"
+                value="1" /></label
+            ><label
+              >Last page<input type="number" id="to" min="1" value="2"
+            /></label>
+          </div>
+          <div class="stack" id="options">
+            <label
+              ><input id="heading" type="checkbox" checked />Infer headings from
+              type size</label
+            ><label
+              ><input id="join" type="checkbox" checked />Reflow wrapped
+              lines</label
+            ><label
+              ><input type="checkbox" id="breaks" checked />Keep page
+              markers</label
+            >
+          </div>
+          <p class="hint">
+            Conversion follows the PDF reading order. Check columns, symbols and
+            tables. Changing settings replaces edits.
+          </p>
+        </section>
+        <section>
+          <div class="row">
+            <h2>Markdown</h2>
+            <small id="stats"></small>
+          </div>
+          <textarea
+            spellcheck="false"
+            id="md"
+            aria-label="Editable Markdown"
+            class="mono"
+          ></textarea>
+          <div class="row">
+            <button id="copy" class="soft">Copy text</button
+            ><button id="save">Download .md</button>
+          </div>
+        </section>
+      </div>
+
+      <p id="notice" role="status"></p>
+      <footer>
+        Local processing · No uploads or analytics.
+        <a
+          href="https://github.com/cmadd21mm/pdftomd"
+          target="_blank"
+          rel="noreferrer"
+          >Source on GitHub ↗</a
+        >
+      </footer>
+    </main>
+    <script type="module">
+      /* SCRIPT */
+    </script>
+  </body>
+</html>

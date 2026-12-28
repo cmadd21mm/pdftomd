@@ -1,10 +1,16 @@
 # PDFtoMD
 
-Convert selectable PDF text to editable Markdown in the browser, entirely offline.
+**Turn a PDF into editable Markdown.** Select a page range, recover headings and join wrapped lines in a text-based PDF. All conversion runs locally.
 
-[**Download PDFtoMD.html**](https://github.com/cmadd21mm/pdftomd/releases/latest/download/PDFtoMD.html) · Open the file in a current desktop browser. No installation or sign-in required.
+[**Try PDFtoMD in your browser →**](https://cmadd21mm.github.io/pdftomd/) · [All tools](https://cmadd21mm.github.io/)
 
-![PDFtoMD example](preview.png)
+[Download the standalone HTML](https://github.com/cmadd21mm/pdftomd/releases/latest/download/PDFtoMD.html) for offline use.
+
+![PDFtoMD walkthrough with sample data](demo.gif)
+
+**Try this** — Switch line reflow off in the example to see how the original lines change. Scanned pages need separate OCR. Review tables and columns after conversion.
+
+[View a still screenshot](preview.png)
 
 ## Turn a report into notes
 
@@ -39,6 +45,12 @@ npm run build
 ```
 
 Open `dist/PDFtoMD.html`. The root `index.html` is the build template. All runtime code and styles are included in the generated file.
+
+## Related tools
+
+[Redact](https://github.com/cmadd21mm/redact) · [ContextKit](https://github.com/cmadd21mm/contextkit)
+
+If PDFtoMD helped you, consider starring this repository so others can find it.
 
 ## Contributing
 

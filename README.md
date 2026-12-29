@@ -8,7 +8,7 @@ A line ending in `well-` followed by `known` should usually produce `well-known`
 
 Leave **Reflow wrapped lines** on to keep compounds intact. Enable **Remove hyphens at line breaks** for a document that splits words frequently. For verse and code, turn reflow off.
 
-![PDF page range and editable Markdown with page markers](preview.png)
+![PDFtoMD conversion controls and editable page with source markers](preview.png)
 
 Choose the first and last page, inclusive. Keep page markers to trace a passage back to its source. The editor asks before replacing manual changes when you change settings or open another PDF. Save a copy before leaving the page.
 

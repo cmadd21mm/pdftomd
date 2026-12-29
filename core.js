@@ -3,13 +3,21 @@ export function tableRuns(lines) {
   for (let i = 0; i < lines.length; i++) {
     const first = lines[i].cells;
     if (!first || first.length < 2 || first.length > 16) continue;
+    // A column may be left or right aligned, but it must keep the same
+    // edge throughout the run. Mixing edges can turn prose into a table.
+    const edges = first.map(() => ({ left: true, right: true }));
     let j = i + 1;
     while (j < lines.length) {
       const next = lines[j].cells;
       if (
         next?.length !== first.length ||
         Math.abs(lines[j].y - lines[j - 1].y) > lines[i].height * 2.5 ||
-        !next.every((cell, k) => Math.abs(cell.x - first[k].x) < 5)
+        !next.every((cell, k) => {
+          const edge = edges[k];
+          edge.left &&= Math.abs(cell.x - first[k].x) < 5;
+          edge.right &&= Math.abs(cell.end - first[k].end) < 5;
+          return edge.left || edge.right;
+        })
       )
         break;
       j++;

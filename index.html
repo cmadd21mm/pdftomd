@@ -76,6 +76,13 @@
           </div>
           <div class="stack" id="options">
             <label
+              ><input type="checkbox" id="tables" /> Convert aligned rows to
+              Markdown tables</label
+            ><label
+              ><input type="checkbox" id="edges" /> Hide repeated headers and
+              footers</label
+            >
+            <label
               ><input id="hyphens" type="checkbox" />Remove hyphens at line
               breaks</label
             >
@@ -104,10 +111,7 @@
             ><input type="checkbox" id="raw" /> Keep line breaks on this
             page</label
           >
-          <p class="note">
-            Use this for tables and verse. The sample keeps page 2 separate by
-            line.
-          </p>
+          <p class="note" id="detected"></p>
         </div>
         <section>
           <div class="pagehead">

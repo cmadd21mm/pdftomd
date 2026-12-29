@@ -6,7 +6,7 @@
 
 The opening [field notes](field-notes.pdf) run through the PDF reader. The source selector changes the preview independently of the export range. Page one has two columns, page two has a temperature table and both repeat a running header. Compare the [expected Markdown](expected.md) with the PDF.
 
-On page two, turn off **Keep line breaks on this page**. The three readings collapse into one paragraph. Switch it back on to preserve the rows. This does not reconstruct Markdown table cells. The override is preset only for the built-in sample. Every PDF you open starts with no overrides.
+On page two, turn off **Keep line breaks on this page**. The three readings collapse into one paragraph. Switch it back on to preserve the rows. The sample and uploads use the same detector. Three consecutive rows with at least two matching column starts trigger line preservation on that page. Try **Convert aligned rows** to build a pipe table using the first row as the header. Turn it off for code, poetry or forms. Merged cells, right alignment and wrapped columns may defeat detection. **Hide repeated headers and footers** removes a matching first or last line across all pages, ignoring changes in digits. Check that no numbered content disappears.
 
 ## When to keep a hyphen
 

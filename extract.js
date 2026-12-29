@@ -22,8 +22,18 @@ export async function readPages(file, progress, getDocument) {
         const [, , , , x, y] = part.transform;
         const height = Math.abs(part.height) || 10;
         if (!line || Math.abs(line.y - y) > Math.max(height * 0.4, 2)) {
-          line = { text: "", y, height, end: x };
+          line = { text: "", y, height, end: x, cells: [] };
           lines.push(line);
+        }
+        if (part.str.trim()) {
+          const last = line.cells.at(-1);
+          if (!last || x - last.end > height * 1.5)
+            line.cells.push({ x, end: x + part.width, text: part.str.trim() });
+          else {
+            last.text +=
+              (x - last.end > height * 0.15 ? " " : "") + part.str.trim();
+            last.end = x + part.width;
+          }
         }
         if (x - line.end > height * 0.15 && !line.text.endsWith(" "))
           line.text += " ";

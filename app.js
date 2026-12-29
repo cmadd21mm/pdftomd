@@ -1,6 +1,6 @@
 import { $, note, copy, save, fileInput } from "./ui.js";
 import { extract } from "./pdf.js";
-import { convert } from "./core.js";
+import { convert, tableRuns } from "./core.js";
 import sample from "./field-notes.pdf";
 import { preview } from "./pdf.js";
 let pages = [],
@@ -13,6 +13,9 @@ async function draw() {
   const id = ++paint,
     number = Number($("page").value);
   $("raw").checked = rawPages.has(number);
+  $("detected").textContent = tableRuns(pages[number - 1]).length
+    ? "Aligned rows detected. Line breaks start on for this page."
+    : "Keep line breaks for tables and verse.";
   $("sheet").textContent = "Rendering…";
   try {
     const canvas = await preview(source, number);
@@ -39,9 +42,16 @@ function stats() {
     $("md").value.length.toLocaleString() + " characters";
   $("save").disabled = $("copy").disabled = !$("md").value.trim();
 }
-const controls = ["from", "to", "heading", "join", "breaks", "hyphens"].map(
-  (id) => $(id),
-);
+const controls = [
+  "from",
+  "to",
+  "heading",
+  "join",
+  "breaks",
+  "hyphens",
+  "tables",
+  "edges",
+].map((id) => $(id));
 const state = () =>
   controls.map((el) => (el.type === "checkbox" ? el.checked : el.value));
 let generated = "",
@@ -65,6 +75,8 @@ function render() {
       breaks: $("breaks").checked,
       hyphens: $("hyphens").checked,
       rawPages,
+      tables: $("tables").checked,
+      trimEdges: $("edges").checked,
     });
   } catch (e) {
     $("md").value = "";
@@ -96,7 +108,9 @@ async function openPDF(file) {
     if (id !== revision) return;
     pages = result;
     source = file;
-    rawPages = new Set(file === demo ? [2] : []);
+    rawPages = new Set(
+      pages.flatMap((lines, i) => (tableRuns(lines).length ? [i + 1] : [])),
+    );
     $("page").replaceChildren(
       ...pages.map((_, i) => new Option("Page " + (i + 1), i + 1)),
     );

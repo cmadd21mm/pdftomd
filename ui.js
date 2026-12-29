@@ -3,7 +3,9 @@ export const note = (text) => ($("notice").textContent = text);
 export function save(text, name) {
   const a = document.createElement("a");
   a.href = URL.createObjectURL(
-    new Blob([text], { type: "text/plain;charset=utf-8" }),
+    text instanceof Blob
+      ? text
+      : new Blob([text], { type: "text/plain;charset=utf-8" }),
   );
   a.download = name;
   a.click();

@@ -2,6 +2,12 @@
 
 [Convert a PDF in the browser](https://cmadd21mm.github.io/pdftomd/) or [use the offline file](https://github.com/cmadd21mm/pdftomd/releases/latest/download/PDFtoMD.html). The converter reads a PDF’s text layer locally. Scanned pages need OCR first.
 
+## Compare the two pages
+
+The opening [field notes](field-notes.pdf) run through the PDF reader. The source selector changes the preview independently of the export range. Page one has two columns, page two has a temperature table and both repeat a running header. Compare the [expected Markdown](expected.md) with the PDF.
+
+On page two, turn off **Keep line breaks on this page**. The three readings collapse into one paragraph. Switch it back on to preserve the rows. This does not reconstruct Markdown table cells. The override is preset only for the built-in sample. Every PDF you open starts with no overrides.
+
 ## When to keep a hyphen
 
 A line ending in `well-` followed by `known` should usually produce `well-known`. A split like `Parti-` and `cles` should produce `Particles`. Both look the same to a line reader.

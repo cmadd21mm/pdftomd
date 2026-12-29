@@ -305,3 +305,46 @@ footer {
     margin-right: 8px;
   }
 }
+
+#reader {
+  min-width: 0;
+}
+#reader label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 14px;
+}
+#sheet canvas {
+  width: 100%;
+  display: block;
+  box-shadow: 0 4px 18px #56442222;
+}
+#sheet {
+  margin: 18px 0;
+}
+#page,
+#sample {
+  padding: 8px 12px;
+  font-size: 13px;
+}
+#sample {
+  margin-top: 10px;
+}
+@media (min-width: 1000px) {
+  .desk {
+    grid-template-columns: 238px minmax(0, 1fr) minmax(0, 1.25fr);
+    gap: 26px;
+  }
+  section {
+    padding: 22px;
+  }
+  .actions {
+    flex-wrap: wrap;
+  }
+}
+@media (min-width: 761px) and (max-width: 999px) {
+  aside {
+    grid-row: 1/3;
+  }
+}

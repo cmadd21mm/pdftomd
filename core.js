@@ -1,6 +1,6 @@
 export function convert(
   pages,
-  { from, to, heading, join, breaks, hyphens = true },
+  { from, to, heading, join, breaks, hyphens = true, rawPages = new Set() },
 ) {
   if (
     !Number.isInteger(from) ||
@@ -35,7 +35,7 @@ export function convert(
           const gap = prev && Math.abs(prev.y - line.y);
           if (prev) {
             if (level || prev.level || gap > body * 1.6) out += "\n\n";
-            else if (!join || bullet) out += "\n";
+            else if (!join || rawPages.has(from + i) || bullet) out += "\n";
             else if (/[\p{L}]-$/u.test(out) && /^\p{Ll}/u.test(s))
               out = hyphens ? out.slice(0, -1) : out;
             else out += " ";

@@ -1,21 +1,38 @@
 import { $, note, copy, save, fileInput } from "./ui.js";
 import { extract } from "./pdf.js";
 import { convert } from "./core.js";
-let pages = [
-  [
-    "Field notes",
-    "Observations from the tidal pools",
-    "• Watch the waterline",
-    "• Record temperature every hour",
-  ],
-  [
-    "On the shoreline",
-    "The afternoon survey revealed several",
-    "small colonies along the northern wall.",
-  ],
-].map((page) =>
-  page.map((text, i) => ({ text, height: i ? 11 : 20, y: 500 - i * 16 })),
-);
+import sample from "./field-notes.pdf";
+import { preview } from "./pdf.js";
+let pages = [],
+  rawPages = new Set(),
+  source,
+  paint = 0;
+const demo = new File([sample], "field-notes.pdf", { type: "application/pdf" });
+$("sample").onclick = () => save(demo, demo.name);
+async function draw() {
+  const id = ++paint,
+    number = Number($("page").value);
+  $("raw").checked = rawPages.has(number);
+  $("sheet").textContent = "Rendering…";
+  try {
+    const canvas = await preview(source, number);
+    if (id === paint) $("sheet").replaceChildren(canvas);
+  } catch {
+    if (id === paint)
+      $("sheet").textContent = "Preview unavailable. Check the original PDF.";
+  }
+}
+$("page").onchange = draw;
+$("raw").onchange = () => {
+  const n = Number($("page").value);
+  if (!confirmReplace()) {
+    $("raw").checked = rawPages.has(n);
+    return;
+  }
+  if ($("raw").checked) rawPages.add(n);
+  else rawPages.delete(n);
+  render();
+};
 let name = "field-notes";
 function stats() {
   $("stats").textContent =
@@ -47,6 +64,7 @@ function render() {
       heading: $("heading").checked,
       breaks: $("breaks").checked,
       hyphens: $("hyphens").checked,
+      rawPages,
     });
   } catch (e) {
     $("md").value = "";
@@ -57,7 +75,8 @@ function render() {
   stats();
 }
 let revision = 0;
-fileInput(async (file) => {
+async function openPDF(file) {
+  if (file.size > 25 * 1024 ** 2) return note("Choose a file under 25 MB.");
   if (!confirmReplace()) return;
   const id = ++revision;
   generated = "";
@@ -66,12 +85,23 @@ fileInput(async (file) => {
   stats();
   $("name").textContent = "Loading…";
   pages = [];
+  paint++;
+  $("sheet").replaceChildren();
+  $("reader").hidden = true;
+  $("pages").textContent = "";
   try {
     let result = await extract(file, (msg) => {
       if (id === revision) note(msg);
     });
     if (id !== revision) return;
     pages = result;
+    source = file;
+    rawPages = new Set(file === demo ? [2] : []);
+    $("page").replaceChildren(
+      ...pages.map((_, i) => new Option("Page " + (i + 1), i + 1)),
+    );
+    $("reader").hidden = false;
+    draw();
     name = file.name.replace(/\.pdf$/i, "");
     $("name").textContent = file.name;
     $("from").value = 1;
@@ -86,7 +116,8 @@ fileInput(async (file) => {
     if (id === revision)
       for (const el of [...controls, $("md")]) el.disabled = false;
   }
-});
+}
+fileInput(openPDF);
 $("choose").onclick = () => $("file").click();
 for (const el of controls)
   el.onchange = () => {
@@ -100,4 +131,4 @@ for (const el of controls)
 $("md").oninput = stats;
 $("save").onclick = () => save($("md").value, name + ".md");
 $("copy").onclick = () => copy($("md").value);
-render();
+openPDF(demo);

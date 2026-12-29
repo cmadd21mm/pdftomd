@@ -58,6 +58,7 @@
             ><input hidden id="file" type="file" accept="application/pdf" />
             <p>or drop one here · 25 MB / 300 pages</p>
           </div>
+          <button id="sample">Download sample PDF</button>
           <div class="row">
             <h2 id="name">Sample document</h2>
             <small id="pages"></small>
@@ -93,6 +94,21 @@
             Requires selectable text. Review columns and tables before saving.
           </p>
         </aside>
+        <div id="reader" hidden>
+          <div class="pagehead">
+            <h2>Source</h2>
+            <select id="page" aria-label="View source page"></select>
+          </div>
+          <div id="sheet"></div>
+          <label
+            ><input type="checkbox" id="raw" /> Keep line breaks on this
+            page</label
+          >
+          <p class="note">
+            Use this for tables and verse. The sample keeps page 2 separate by
+            line.
+          </p>
+        </div>
         <section>
           <div class="pagehead">
             <h2>Markdown</h2>

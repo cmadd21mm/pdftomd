@@ -26,9 +26,9 @@
               fill="none"
             /></svg
           >PDFtoMD</b
-        ><small>Document converter</small>
+        ><small>Selectable text · No OCR</small>
       </header>
-      <h1>From page to prose.</h1>
+      <h1>Extract Markdown from a PDF</h1>
       <div class="grid">
         <section>
           <div class="well">
@@ -54,6 +54,10 @@
           </div>
           <div class="stack" id="options">
             <label
+              ><input id="hyphens" type="checkbox" />Remove hyphens at line
+              breaks</label
+            >
+            <label
               ><input id="heading" type="checkbox" checked />Infer headings from
               type size</label
             ><label
@@ -66,7 +70,7 @@
           </div>
           <p class="hint">
             Conversion follows the PDF reading order. Check columns, symbols and
-            tables. Changing settings replaces edits.
+            tables. Save your edits before changing the page range or layout.
           </p>
         </section>
         <section>

@@ -18,3 +18,15 @@ test("preserves page numbers", () =>
   ));
 test("rejects inverted range", () =>
   assert.throws(() => convert([page], { from: 2, to: 1 })));
+
+test("preserves a compound at a line break when requested", () => {
+  const lines = ["well-", "known"].map((text, i) => ({
+    text,
+    y: 20 - i * 10,
+    height: 10,
+  }));
+  assert.equal(
+    convert([lines], { from: 1, to: 1, join: true, hyphens: false }),
+    "well-known\n",
+  );
+});

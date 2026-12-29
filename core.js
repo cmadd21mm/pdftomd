@@ -1,4 +1,7 @@
-export function convert(pages, { from, to, heading, join, breaks }) {
+export function convert(
+  pages,
+  { from, to, heading, join, breaks, hyphens = true },
+) {
   if (
     !Number.isInteger(from) ||
     !Number.isInteger(to) ||
@@ -34,7 +37,7 @@ export function convert(pages, { from, to, heading, join, breaks }) {
             if (level || prev.level || gap > body * 1.6) out += "\n\n";
             else if (!join || bullet) out += "\n";
             else if (/[\p{L}]-$/u.test(out) && /^\p{Ll}/u.test(s))
-              out = out.slice(0, -1);
+              out = hyphens ? out.slice(0, -1) : out;
             else out += " ";
           }
           out += level + s;
